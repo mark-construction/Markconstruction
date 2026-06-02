@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarkConstruction | Interiorismo, Construcción y Bienes Raíces</title>
+    <style>
+        /* VARIABLES DE COLOR BASADAS EN EL LOGO e2dd57d7-5467-483f-a8a0-cd382d63ee33-1_all_2599.jpg */
+        :root {
+            --primary-teal: #14686d;
+            --dark-gray: #333333;
+            --light-gray: #f4f6f6;
+            --border-gray: #d9d9d9;
+            --white: #ffffff;
+        }
+
+        /* ESTILOS GENERALES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--dark-gray);
+            background-color: var(--white);
+            line-height: 1.6;
+        }
+
+        /* MENÚ DE NAVEGACIÓN */
+        header {
+            background-color: var(--white);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 22px;
+            color: var(--dark-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--primary-teal);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: 600;
+            transition: color 0.3s;
+            font-size: 15px;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-teal);
+        }
+
+        /* SECCIÓN INICIO (HERO) */
+        #inicio {
+            height: 100vh;
+            background: linear-gradient(rgba(20, 104, 109, 0.2), rgba(51, 51, 51, 0.8)), 
+                        url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+            margin-top: 60px;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .btn-cta {
+            background-color: var(--primary-teal);
+            color: var(--white);
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 4px;
+            text-transform: uppercase;
+            transition: background 0.3s;
+        }
+
+        .btn-cta:hover {
+            background-color: #0f4f53;
+        }
+
+        /* SECCIONES GENÉRICAS */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            position: relative;
+            color: var(--dark-gray);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary-teal);
+            margin: 10px auto 0;
+        }
+
+        /* SECCIÓN SOBRE NOSOTROS */
+        .nosotros-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .card {
+            background-color: var(--light-gray);
+            padding: 30px;
+            border-left: 5px solid var(--primary-teal);
+            border-radius: 4px;
+        }
+
+        .card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--primary-teal);
+        }
+
+        /* SECCIÓN GALERÍA */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            height: 250px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(20, 104, 109, 0.85);
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* SECCIÓN CONTACTO */
+        .contacto-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .info-contacto h3 {
+            margin-bottom: 20px;
+            color: var(--primary-teal);
+        }
+
+        .info-contacto p {
+            margin-bottom: 15px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-gray);
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-teal);
+        }
+
+        button {
+            background-color: var(--primary-teal);
+            color: var(--white);
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #0f4f53;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--dark-gray);
+            color: var(--white);
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+            }
+            nav ul {
+                margin-top: 15px;
+            }
+            .nosotros-grid, .contacto-container {
+                grid-template-columns: 1fr;
+            }
+            .hero-content h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MENÚ DE NAVEGACIÓN -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">Mark<span>Construction</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#galeria">Galería</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- SECCIÓN INICIO -->
+    <section id="inicio">
+        <div class="hero-content">
+            <h1>MarkConstruction</h1>
+            <p>Interiorismo • Construcción • Mantenimiento • Bienes Raíces</p>
+            <a href="#contacto" class="btn-cta">Cotiza tu Proyecto</a>
+        </div>
+    </section>
+
+    <!-- SECCIÓN SOBRE NOSOTROS -->
+    <section id="nosotros">
+        <h2 class="section-title">Sobre Nosotros</h2>
+        <div class="nosotros-grid">
+            <div class="card">
+                <h3>Nuestro Objetivo</h3>
+                <p>Transformar espacios superando las expectativas de nuestros clientes a través de soluciones integrales en construcción, remodelación y diseño de interiores. Nos comprometemos a entregar proyectos con la más alta calidad, optimizando recursos y tiempos para dar vida a hogares y comercios funcionales y estéticos.</p>
+            </div>
+            <div class="card">
+                <h3>Nuestra Visión</h3>
+                <p>Consolidarnos como la empresa líder en el sector inmobiliario y de la construcción, siendo reconocidos por nuestra innovación arquitectónica, transparencia en bienes raíces y excelencia en el servicio al cliente, creando valor sostenible en cada comunidad donde operamos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN GALERÍA -->
+    <section id="galeria">
+        <h2 class="section-title">Nuestra Galería</h2>
+        <div class="gallery-grid">
+            <!-- Proyecto 1 -->
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80" alt="Remodelación">
+                <div class="gallery-overlay">
+                    <h3>Remodelación Residencial</h3>
+                    <p>Modernización de salas y espacios comunes.</p>
+                </div>
+            </div>
+            <!-- Proyecto 2 -->
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=600&q=80" alt="Construcción">
+                <div class="gallery-overlay">
+                    <h3>Construcción de Estructuras</h3>
+                    <p>Procesos de obra negra y gris con los mejores materiales.</p>
+                </div>
+            </div>
+            <!-- Proyecto 3 -->
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=600&q=80" alt="Bienes Raíces">
+                <div class="gallery-overlay">
+                    <h3>Bienes Raíces</h3>
+                    <p>Asesoría y venta de propiedades exclusivas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN CONTACTO -->
+    <section id="contacto">
+        <h2 class="section-title">Contacto</h2>
+        <div class="contacto-container">
+            <div class="info-contacto">
+                <h3>¿Tienes un proyecto en mente?</h3>
+                <p>Estamos listos para ayudarte a construir, remodelar o encontrar la propiedad de tus sueños. Ponte en contacto con nosotros para recibir una asesoría personalizada.</p>
+                <p><strong>Teléfono:</strong> +52 (55) 1234-5678</p>
+                <p><strong>Email:</strong> contacto@markconstruction.com</p>
+                <p><strong>Ubicación:</strong> Ciudad de México, México</p>
+            </div>
+            <div>
+                <form action="#" method="POST">
+                    <div class="form-group">
+                        <label for="nombre">Nombre Completo</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Ej. Juan Pérez" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Correo Electrónico</label>
+                        <input type="email" id="email" name="email" placeholder="ejemplo@correo.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mensaje">Cuéntanos sobre tu proyecto</label>
+                        <textarea id="mensaje" name="mensaje" rows="4" placeholder="¿Buscas remodelar, construir o comprar?" required></textarea>
+                    </div>
+                    <button type="submit">Enviar Mensaje</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 MARKCONSTRUCTION - Interiorismo, Construcción y Mantenimiento. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>
